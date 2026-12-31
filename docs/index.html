@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sparky-ton.site | TON Open-Source Tools</title>
+  <meta
+    name="description"
+    content="Open-source инфраструктура и инструменты для The Open Network (TON) на Kotlin, Java и Rust: ton-kmp-core, spring-ton, kton-sdk, highload-v3-guard, tonnector-rs."
+  />
+  <link rel="canonical" href="https://sparky-ton.site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sparky-ton.site/" />
+  <meta property="og:title" content="sparky-ton.site | TON Open-Source Tools" />
+  <meta property="og:description" content="Open-source SDK, прием платежей, TonConnect 2.0, Highload v3 выплаты и локальный мост для блокчейна TON." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- MINIMAL NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top" aria-label="sparky-ton.site">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.2 5.4C3.5 4.3 4.3 3 5.6 3H18.4C19.7 3 20.5 4.3 19.8 5.4L13.1 19.8C12.6 20.8 11.4 20.8 10.9 19.8L4.2 5.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M12 3V20.4" stroke="#0098EA" stroke-width="1.6" />
+        </svg>
+        <span>sparky-ton.site</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a class="nav-link" href="#projects">Проекты</a>
+        <a class="nav-link" href="#inspect">Код</a>
+        <a class="nav-link" href="#why-ton">Почему TON</a>
+      </nav>
+
+      <a class="btn btn-white btn-sm" href="https://github.com/SparkyOfficial-ops" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         1. COMPACT BIO-LINK HERO
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>io.github.sparkyofficial-ops // Kotlin · Java · Rust</span>
+          </div>
+
+          <div class="hero-title">
+            <h1>SparkyOps / TON</h1>
+            <p class="sub">Инструменты для The Open Network</p>
+          </div>
+
+          <p class="hero-desc">
+            Пять открытых репозиториев для разработки под TON: мультиплатформенное ядро, некастодиальный прием
+            TON/USDT в Spring Boot, нативный TonConnect 2.0 без WebView, crash-safe выплаты через Highload Wallet v3
+            и локальный Rust-мост для тестов.
+          </p>
+
+          <div class="bio-links">
+            <a class="btn btn-white" href="https://github.com/SparkyOfficial-ops" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-outline" href="https://t.me/kontorafeldmana" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="btn btn-outline" href="https://central.sonatype.com/search?q=g:io.github.sparkyofficial-ops" target="_blank" rel="noopener noreferrer">Maven Central</a>
+            <a class="btn btn-outline" href="https://www.youtube.com/@SparkyDelovoi" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="btn btn-outline" href="https://buymeacoffee.com/sparkyofficial" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. ACTIVE PUBLIC TON PROJECT CARDS + COMPACT IDE INSPECTOR
+         ==================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">// open-source ton stack</span>
+            <h2 class="editorial-title">Актуальные <em>проекты.</em></h2>
+          </div>
+          <span class="kicker">// 5 active public repositories</span>
+        </div>
+
+        <div class="cards-grid" id="cards-grid">
+          <!-- 01: ton-kmp-core -->
+          <article class="proj-card is-selected" data-card="core">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+
+            <div>
+              <div class="card-top">
+                <span class="card-num">01</span>
+                <span class="card-lang">Kotlin KMP · v0.1.0</span>
+              </div>
+            </div>
+
+            <div class="card-graphic" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none" stroke-width="1">
+                <path d="M36 12H72L84 24V68H36Z" stroke="#d8d8d8"></path>
+                <path d="M72 12V24H84" stroke="#7b7b7b"></path>
+                <line x1="46" y1="34" x2="74" y2="34" stroke="#d8d8d8"></line>
+                <line x1="46" y1="44" x2="68" y2="44" stroke="#7b7b7b"></line>
+                <line x1="46" y1="54" x2="72" y2="54" stroke="#0098ea"></line>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3>ton-kmp-core</h3>
+              <p>
+                Легковесный Kotlin Multiplatform SDK для JVM 11+ и Android: Cell, BitString, BoC с CRC32C,
+                Ed25519 и 24-словные мнемоники, Wallet v4r2 / W5 (до 255 действий), TEP-74 Jetton и Ktor-клиент TON Center v2.
+              </p>
+              <div class="card-meta">
+                <span>12 packages</span>
+                <span>MIT</span>
+                <span>Maven Central</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="card-links">
+                <a href="https://github.com/SparkyOfficial-ops/ton-kmp-core" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://central.sonatype.com/artifact/io.github.sparkyofficial-ops/ton-core" target="_blank" rel="noopener noreferrer">Central</a>
+              </div>
+              <button class="inspect-btn" type="button" data-open="core">код -></button>
+            </div>
+          </article>
+
+          <!-- 02: spring-ton -->
+          <article class="proj-card" data-card="spring">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+
+            <div>
+              <div class="card-top">
+                <span class="card-num">02</span>
+                <span class="card-lang">Java / Spring · v0.1.0</span>
+              </div>
+            </div>
+
+            <div class="card-graphic" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none" stroke-width="1">
+                <rect x="20" y="34" width="12" height="12" fill="#d8d8d8" stroke="none"></rect>
+                <line x1="32" y1="40" x2="50" y2="40" stroke="#d8d8d8"></line>
+                <line x1="50" y1="20" x2="50" y2="60" stroke="#d8d8d8"></line>
+                <line x1="50" y1="20" x2="88" y2="20" stroke="#d8d8d8"></line>
+                <rect x="88" y="15" width="10" height="10" stroke="#0098ea" fill="#0098ea"></rect>
+                <line x1="50" y1="40" x2="72" y2="33" stroke="#7b7b7b"></line>
+                <rect x="88" y="35" width="10" height="10" stroke="#4a4a4a"></rect>
+                <line x1="50" y1="60" x2="88" y2="60" stroke="#d8d8d8"></line>
+                <rect x="88" y="55" width="10" height="10" stroke="#d8d8d8"></rect>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3>spring-ton</h3>
+              <p>
+                Некастодиальный стартер Spring Boot 3.2+ для приема TON и USDT прямо на кошелек мерчанта.
+                Инвойсы, QR, TonAPI WebSocket + polling, проверка официального Tether master и TonPaymentSuccessEvent.
+              </p>
+              <div class="card-meta">
+                <span>2 packages</span>
+                <span>Apache 2.0</span>
+                <span>Docs</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="card-links">
+                <a href="https://github.com/SparkyOfficial-ops/spring-ton" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://sparkyofficial-ops.github.io/spring-ton" target="_blank" rel="noopener noreferrer">Docs</a>
+                <a href="https://central.sonatype.com/artifact/io.github.sparkyofficial-ops/ton-spring-boot-starter" target="_blank" rel="noopener noreferrer">Central</a>
+              </div>
+              <button class="inspect-btn" type="button" data-open="spring">код -></button>
+            </div>
+          </article>
+
+          <!-- 03: kton-sdk -->
+          <article class="proj-card" data-card="kton">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+
+            <div>
+              <div class="card-top">
+                <span class="card-num">03</span>
+                <span class="card-lang">Kotlin KMP · v0.1.1</span>
+              </div>
+            </div>
+
+            <div class="card-graphic" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none" stroke-width="1">
+                <rect x="20" y="28" width="18" height="24" stroke="#d8d8d8"></rect>
+                <rect x="82" y="28" width="18" height="24" stroke="#d8d8d8"></rect>
+                <line x1="38" y1="35" x2="82" y2="35" stroke="#d8d8d8"></line>
+                <line x1="38" y1="45" x2="82" y2="45" stroke="#7b7b7b" stroke-dasharray="0.1 3" stroke-linecap="round"></line>
+                <circle cx="60" cy="35" r="3" stroke="#0098ea" fill="#09090b"></circle>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3>kton-sdk</h3>
+              <p>
+                Нативный клиент TonConnect 2.0 для Android и JVM Desktop без WebView. X25519 + чистый Kotlin TweetNaCl,
+                HTTP SSE-мост, проверка Ed25519 ton_proof через walletStateInit (v2r1..v5r1) и зашифрованные сессии.
+              </p>
+              <div class="card-meta">
+                <span>3 packages</span>
+                <span>MIT</span>
+                <span>Android &amp; JVM</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="card-links">
+                <a href="https://github.com/SparkyOfficial-ops/kton-sdk" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://central.sonatype.com/artifact/io.github.sparkyofficial-ops/tonconnect" target="_blank" rel="noopener noreferrer">Central</a>
+              </div>
+              <button class="inspect-btn" type="button" data-open="kton">код -></button>
+            </div>
+          </article>
+
+          <!-- 04: highload-v3-guard -->
+          <article class="proj-card" data-card="highload">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+
+            <div>
+              <div class="card-top">
+                <span class="card-num">04</span>
+                <span class="card-lang">Kotlin JVM 21 · v0.3.0</span>
+              </div>
+            </div>
+
+            <div class="card-graphic" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none" stroke-width="1">
+                <path d="M18 22H40V32H58V52H78V26H102" stroke="#d8d8d8"></path>
+                <line x1="18" y1="42" x2="102" y2="42" stroke="#4a4a4a" stroke-dasharray="0.1 3" stroke-linecap="round"></line>
+                <line x1="58" y1="56" x2="58" y2="66" stroke="#7b7b7b"></line>
+                <line x1="78" y1="56" x2="78" y2="66" stroke="#7b7b7b"></line>
+                <line x1="58" y1="66" x2="78" y2="66" stroke="#0098ea"></line>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3>highload-v3-guard</h3>
+              <p>
+                JVM-библиотека и демон для массовых выплат TON и Jetton через Highload Wallet v3 (до 254 tx в батче).
+                Исключает двойные списания при kill -9, HTTP 429 и таймаутах через SQLite WAL / Postgres и is_processed(query_id).
+              </p>
+              <div class="card-meta">
+                <span>5 packages</span>
+                <span>Apache 2.0</span>
+                <span>CLI + Prometheus</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="card-links">
+                <a href="https://github.com/SparkyOfficial-ops/highload-v3-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://central.sonatype.com/artifact/io.github.sparkyofficial-ops/guard-core" target="_blank" rel="noopener noreferrer">Central</a>
+                <a href="https://github.com/SparkyOfficial-ops/highload-v3-guard/releases" target="_blank" rel="noopener noreferrer">CLI</a>
+              </div>
+              <button class="inspect-btn" type="button" data-open="highload">код -></button>
+            </div>
+          </article>
+
+          <!-- 05: tonnector-rs -->
+          <article class="proj-card" data-card="tonnector">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+
+            <div>
+              <div class="card-top">
+                <span class="card-num">05</span>
+                <span class="card-lang">Rust · v0.1.0</span>
+              </div>
+            </div>
+
+            <div class="card-graphic" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none" stroke-width="1">
+                <path d="M20 18C44 18 48 40 68 40" stroke="#7b7b7b"></path>
+                <path d="M20 40H68" stroke="#d8d8d8"></path>
+                <path d="M20 62C44 62 48 40 68 40" stroke="#7b7b7b"></path>
+                <line x1="68" y1="40" x2="100" y2="40" stroke="#d8d8d8"></line>
+                <circle cx="68" cy="40" r="3" stroke="#d8d8d8" fill="#09090b"></circle>
+                <circle cx="100" cy="40" r="2.2" fill="#0098ea" stroke="none"></circle>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3>tonnector-rs</h3>
+              <p>
+                Локальный TonConnect 2.0 HTTP-мост, mock-кошелек (v4r2 и W5), инспектор транзакций (Jetton, NFT, STON.fi, DeDust)
+                и CI/CD control plane в одном статическом Rust-бинарнике. Web UI, TUI (ratatui) и headless-режим.
+              </p>
+              <div class="card-meta">
+                <span>7 crates</span>
+                <span>MIT</span>
+                <span>Playwright E2E</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="card-links">
+                <a href="https://github.com/SparkyOfficial-ops/tonnector-rs" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://github.com/SparkyOfficial-ops/tonnector-rs#readme" target="_blank" rel="noopener noreferrer">README</a>
+              </div>
+              <button class="inspect-btn" type="button" data-open="tonnector">код -></button>
+            </div>
+          </article>
+        </div>
+
+        <!-- COMPACT IDE INSPECTOR -->
+        <div class="ide-frame" id="inspect">
+          <div class="ide-tabs" role="tablist" aria-label="Файлы проектов">
+            <button class="ide-tab active" type="button" data-project="core" role="tab" aria-selected="true">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>ton-kmp-core</span>
+              <span class="tab-file">core.kt</span>
+            </button>
+            <button class="ide-tab" type="button" data-project="spring" role="tab" aria-selected="false">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>spring-ton</span>
+              <span class="tab-file">starter.java</span>
+            </button>
+            <button class="ide-tab" type="button" data-project="kton" role="tab" aria-selected="false">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>kton-sdk</span>
+              <span class="tab-file">connect.kt</span>
+            </button>
+            <button class="ide-tab" type="button" data-project="highload" role="tab" aria-selected="false">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>highload-v3-guard</span>
+              <span class="tab-file">engine.kt</span>
+            </button>
+            <button class="ide-tab" type="button" data-project="tonnector" role="tab" aria-selected="false">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>tonnector-rs</span>
+              <span class="tab-file">main.rs</span>
+            </button>
+          </div>
+
+          <div class="ide-body">
+            <div class="ide-spec">
+              <div class="code-row"><span class="ln">1</span><span class="ide-comment">// summary</span></div>
+              <div class="code-row"><span class="ln">2</span><h3 class="ide-headline" id="ide-headline"></h3></div>
+              <div class="code-row"><span class="ln">3</span><p class="ide-prose" id="ide-prose"></p></div>
+              <div class="code-row"><span class="ln">4</span><div class="ide-kv" id="ide-kv"></div></div>
+              <div class="code-row"><span class="ln">5</span><div class="ide-links" id="ide-links"></div></div>
+            </div>
+
+            <div class="ide-preview">
+              <div class="ide-preview-top">
+                <span class="ide-comment">// preview</span>
+                <div class="preview-modes" role="tablist">
+                  <button class="preview-mode-btn active" type="button" data-preview="code">Код</button>
+                  <button class="preview-mode-btn" type="button" data-preview="flow">Как работает</button>
+                </div>
+              </div>
+              <div class="window-mock">
+                <div class="window-chrome">
+                  <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="window-path" id="window-path"></span>
+                  <button class="copy-mini" id="window-copy-btn" type="button">Копировать</button>
+                </div>
+                <div class="window-content" id="window-content"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ide-statusbar">
+            <span id="ide-status-left">main · ton-kmp-core · v0.1.0</span>
+            <button class="ide-next-btn" id="ide-next-btn" type="button">следующий файл -></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. WHY TON (Compact 4-Card Polar Wireframe Section)
+         ==================================================================== -->
+    <section class="section" id="why-ton">
+      <div class="container">
+        <div class="section-head">
+          <div class="two-line">
+            <h2>Почему TON</h2>
+            <p class="sub">Архитектура, под которую приятно писать инструменты</p>
+          </div>
+        </div>
+
+        <div class="ton-grid">
+          <article class="ton-card">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+            <span class="card-num">01</span>
+            <svg viewBox="0 0 120 80" fill="none" stroke-width="1" aria-hidden="true">
+              <circle cx="60" cy="40" r="24" stroke="#d8d8d8"></circle>
+              <ellipse cx="60" cy="40" rx="10" ry="24" stroke="#7b7b7b"></ellipse>
+              <line x1="36" y1="40" x2="84" y2="40" stroke="#7b7b7b"></line>
+              <circle cx="71" cy="28" r="2.4" fill="#0098ea" stroke="none"></circle>
+            </svg>
+            <div>
+              <h3>Асинхронный шардинг</h3>
+              <p>Динамическое разделение шардов, быстрая финализация блоков и предсказуемо низкие комиссии под нагрузкой.</p>
+            </div>
+          </article>
+
+          <article class="ton-card">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+            <span class="card-num">02</span>
+            <svg viewBox="0 0 120 80" fill="none" stroke-width="1" aria-hidden="true">
+              <rect x="22" y="20" width="14" height="14" stroke="#7b7b7b"></rect>
+              <rect x="53" y="20" width="14" height="14" stroke="#d8d8d8"></rect>
+              <rect x="84" y="20" width="14" height="14" stroke="#0098ea"></rect>
+              <path d="M29 34V48H91V34M60 34V62" stroke="#7b7b7b"></path>
+              <rect x="55" y="57" width="10" height="10" fill="#d8d8d8" stroke="none"></rect>
+            </svg>
+            <div>
+              <h3>Батчи на 254 и 255 tx</h3>
+              <p>Highload Wallet v3 и Wallet W5 позволяют упаковывать сотни переводов TON и Jetton в одно внешнее сообщение.</p>
+            </div>
+          </article>
+
+          <article class="ton-card">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+            <span class="card-num">03</span>
+            <svg viewBox="0 0 120 80" fill="none" stroke-width="1" aria-hidden="true">
+              <path d="M26 40L90 18L76 62L55 47L26 40Z" stroke="#d8d8d8" stroke-linejoin="round"></path>
+              <path d="M90 18L55 47" stroke="#0098ea"></path>
+            </svg>
+            <div>
+              <h3>Нативный UX в Telegram</h3>
+              <p>TonConnect 2.0, Mini Apps и USDT в сети TON убирают лишние шаги между приложением и кошельком пользователя.</p>
+            </div>
+          </article>
+
+          <article class="ton-card">
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
+            <span class="card-num">04</span>
+            <svg viewBox="0 0 120 80" fill="none" stroke-width="1" aria-hidden="true">
+              <rect x="48" y="12" width="24" height="14" stroke="#d8d8d8"></rect>
+              <path d="M60 26V38M32 38H88" stroke="#7b7b7b"></path>
+              <line x1="32" y1="38" x2="32" y2="50" stroke="#7b7b7b"></line>
+              <rect x="22" y="50" width="20" height="14" stroke="#7b7b7b"></rect>
+              <line x1="88" y1="38" x2="88" y2="50" stroke="#0098ea"></line>
+              <rect x="78" y="50" width="20" height="14" stroke="#0098ea"></rect>
+            </svg>
+            <div>
+              <h3>Cell, BoC и TVM</h3>
+              <p>Строгий бинарный формат данных: детерминированные адреса stateInit, проверка подписей и полная прозрачность payload.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>sparky-ton.site // SparkyOfficial-ops</span>
+      <div class="footer-links">
+        <a href="https://github.com/SparkyOfficial-ops" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://t.me/kontorafeldmana" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://central.sonatype.com/search?q=g:io.github.sparkyofficial-ops" target="_blank" rel="noopener noreferrer">Maven Central</a>
+        <a href="https://www.youtube.com/@SparkyDelovoi" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://buymeacoffee.com/sparkyofficial" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
