@@ -134,9 +134,9 @@
       version: "v0.3.0",
       file: "highload-v3-guard/engine.kt",
       headline: "Массовые выплаты Highload v3 без двойных списаний",
-      prose: "JVM-библиотека (JDK 21+) и автономный CLI/демон для выплат TON и TEP-74 Jetton до 254 переводов в батче. Переживает kill -9, HTTP 429 и таймауты за счет персистентного BoC, 23-битного окна query_id и ончейн-проверки is_processed(query_id).",
+      prose: "JVM-библиотека (JDK 21+) и автономный CLI/демон для выплат TON и TEP-74 Jetton до 254 переводов в батче через Toncenter v2/v3. Переживает kill -9, HTTP 429 и таймауты за счет персистентного BoC, 23-битного окна query_id и ончейн-проверки processed?(query_id). Проверено в TON Testnet, покрытие тестами ~89%.",
       kv: [
-        ["stack", "Kotlin, JDK 21+, SQLite WAL, Postgres, Prometheus"],
+        ["stack", "Kotlin, JDK 21+, SQLite WAL, Postgres, Toncenter v2/v3, Prometheus"],
         ["artifact", "io.github.sparkyofficial-ops:guard-core:0.3.0"],
         ["license", "Apache 2.0 · 5 packages + CLI"]
       ],
@@ -165,8 +165,8 @@
       flow: [
         { idx: "01", title: "23-bit query_id", desc: "shift (0..8191) и bit_number (0..1022); слот ждет 2*contractTimeout + safetyMargin перед повтором." },
         { idx: "02", title: "SQLite WAL & Postgres", desc: "PRAGMA synchronous=FULL на одном узле или PostgreSQL session advisory locks в мультиреплике." },
-        { idx: "03", title: "Запрет тихой переупаковки", desc: "SENT/EXPIRED батчи не переупаковываются до ончейн-ответа is_processed(query_id)." },
-        { idx: "04", title: "CLI и наблюдаемость", desc: "guard-cli daemon/inspect-batch, Micrometer/Prometheus /metrics и FakeTonTransport для chaos-тестов." }
+        { idx: "03", title: "Запрет тихой переупаковки", desc: "SENT/EXPIRED батчи не переупаковываются до ончейн-ответа processed?(query_id)." },
+        { idx: "04", title: "CLI и наблюдаемость", desc: "guard-cli daemon/drain/inspect-batch, Micrometer/Prometheus /metrics и FakeTonTransport для chaos-тестов." }
       ]
     },
     tonnector: {
